@@ -6,33 +6,60 @@
     <title>Nico的小站</title>
     <link rel="stylesheet" href="assets/style.css" />
   </head>
+
   <body>
-    <h1>Nico的小站</h1>
-    <p>
-      一个在医院做数据分析的人，正在把医疗数据和 AI 工具接起来，顺便学写网页。
-    </p>
-    <h2>我会什么</h2>
-    <ul>
-      <li>康复医疗运营与数据分析</li>
-      <li>自动化报表与可视化</li>
-      <li>AI对话式简易应用开发</li>
-    </ul>
-    <h2>我在学什么</h2>
-    <ul>
-      <li>Web 开发（HTML / CSS）</li>
-      <li>用 AI 工具做个人工作流</li>
-      <li>cs高手的自我修养（双重意义上）</li>
-    </ul>
-    <img src="assets/guduyaogun.jpg" alt="小孤独坐在沙发上" width="750" />
-    <button id="switch-btn">点我试试</button>
-    <p id="switch-line">还没被点过。</p>
-    <input id="ask-input" placeholder="跟nico说点什么吧" />
-    <button id="ask-btn">回话</button>
-    <p id="answer-line">（nico还没收到话）</p>
-    <h3>参考的网站风格</h3>
-    <ul>
-      <li><a href="https://seanhalpin.xyz/">Seán Halpin</a></li>
-    </ul>
+    <div class="bg" aria-hidden="true">
+      <!-- aria-hidden = 让读屏软件跳过这一整块：是装饰，念出来是噪音。bg=background -->
+      <div class="stars"></div>
+      <!--stars = 星星。放在三个 orb 前面，是因为星星垫底，光斑浮在星星上面。-->
+      <div class="orb orb-a"></div>
+      <!-- orb = 球体；a/b/c 是三个编号，样式里靠这个区分位置和颜色 -->
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+    </div>
+    <!--header = 页头。语义标签，装站点标题和介绍。 -->
+    <header class="hero">
+      <h1>Nico的小站</h1>
+      <p class="lede">
+        一个在医院做数据分析的人<br />
+        正在把医疗数据和 AI 工具接起来，顺便学写网页
+      </p>
+      <!--<br /> = break，换行。它叫硬换行——不管屏幕多宽，到这个位置一定断。-->
+      <div class="scroll-hint">向下滑</div>
+      <!--div = division，分隔块。没有任何语义，纯粹是个装东西的盒子——不是标题、不是段落，就是个装饰性提示。-->
+    </header>
+    <main class="content">
+      <h2>我会什么</h2>
+      <ul>
+        <li>康复医疗运营与数据分析</li>
+        <li>自动化报表与可视化</li>
+        <li>AI对话式简易应用开发</li>
+      </ul>
+      <h2>我在学什么</h2>
+      <ul>
+        <li>Web 开发（HTML / CSS）</li>
+        <li>用 AI 工具做个人工作流</li>
+        <li>cs高手的自我修养（双重意义上）</li>
+      </ul>
+      <img src="assets/guduyaogun.jpg" alt="小孤独坐在沙发上" width="750" />
+      <button id="switch-btn">点我试试</button>
+      <p id="switch-line">还没被点过。</p>
+      <input id="ask-input" placeholder="跟nico说点什么吧" />
+      <button id="ask-btn">回话</button>
+      <p id="answer-line">（nico还没收到话）</p>
+      <h3>参考的网站风格</h3>
+      <ul>
+        <li><a href="https://seanhalpin.xyz/">Seán Halpin</a></li>
+      </ul>
+    </main>
+    <!-- footer = 页脚。语义标签，装收尾的东西 -->
+    <footer class="outro">
+      <p class="outro-line">
+        好耶，可以耍起了耶✌️<br />
+        耍起！耍起！耍起！
+      </p>
+    </footer>
     <script src="assets/script.js"></script>
+    <script src="assets/motion.js"></script>
   </body>
 </html>
