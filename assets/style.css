@@ -371,7 +371,7 @@ a {
   flex-direction: column; /* 主轴纵向排列 */
   /* flex-end = 排到尽头。纵向排列时，尽头就是底部 → 字贴底 */
   justify-content: flex-end; /* 主轴底部对齐 */
-  padding: 0 16px 104px;
+  padding: 0 16px 70px;
   background-image: url("bg-chiikawa.jpg"); /* 背景图 */
   background-size: cover; /* cover = 覆盖：等比放大到刚好把盒子铺满，超出的裁掉 */
   background-position: 60% center; /* 裁的时候以图中心为基准，四周均分裁掉。60% = 水平偏右 10% */
@@ -389,9 +389,9 @@ a {
   background: linear-gradient(
     to top,
     #ffffff 0%,
-    rgba(255, 255, 255, 0.94) 30%,
-    rgba(255, 255, 255, 0) 55%
-  ); /* 0% → 30% → 55%：上边 30% 是纯白，30% 到 55% 渐变到透明，55% 到底是透明。 */
+    rgba(255, 255, 255, 0.94) 24%,
+    rgba(255, 255, 255, 0) 46%
+  ); /* 0% → 24% → 46%：上边 24% 是纯白，24% 到 46% 渐变到透明，46% 到底是透明。 */
   /* 上边的白雾把图压淡，下面的透明让图露出来 */
 }
 
