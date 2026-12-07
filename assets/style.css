@@ -86,13 +86,13 @@ html {
   height: 460px;
   top: -10%; /* 负值 = 一截藏到屏幕上面以外 */
   left: -8%; /* 一截藏到左边以外 */
+  /* 中心 32% 浓度(数字越大越浓），到 68% 处完全化开。 68%边缘(→ 56%提前收干净，"边界"更清楚) */
   background: radial-gradient(
     circle,
     rgba(207, 95, 139, 0.32) 0%,
-    /* 0.32 → 0.48：中心更浓 */ rgba(207, 95, 139, 0) 68%
-      /* 68% → 56%：边缘提前收干净，"边界"更清楚 */
-  ); /* radial = 放射状（从中心往外）。rgba = red green blue alpha，最后一位 alpha 是透明度，0 = 全透明 → 中心浓、边缘化开 */
-  animation: drift-a 15s ease-in-out infinite; /* 23s → 15s：走得更快 */
+    rgba(207, 95, 139, 0) 68%
+  ); /* radial = 放射状（从中心往外）。rgba = red green blue alpha，alpha=透明度，0 = 全透明 → 中心浓、边缘化开 */
+  animation: drift-a 15s ease-in-out infinite; /* 23s → 15s：走得更快。走完一轮完整往返 */
 }
 
 .orb-b {
@@ -105,7 +105,7 @@ html {
     rgba(168, 64, 95, 0.22) 0%,
     rgba(168, 64, 95, 0) 70%
   ); /* 比 a 更深一档的莓红，透明度更低 */
-  animation: drift-b 20s ease-in-out infinite; /* 三个光斑周期不同（23/31/37），永远撞不到一起，看起来才自然 */
+  animation: drift-b 20s ease-in-out infinite; /* 三个光斑周期 15/20/24，首尾不同步，永远撞不到一起，看起来才自然 */
 }
 
 .orb-c {
@@ -359,12 +359,6 @@ a {
   color: inherit; /* inherit = 继承。不理会浏览器默认的蓝紫色，问父元素要颜色 */
 }
 
-@media (prefers-reduced-motion: reduce) {
-  /* prefers-reduced-motion = 用户偏好减少动效；reduce = 减少 系统开了这个开关的人（前庭敏感、容易晕），看到的就是静止的标题 */
-  h1 {
-    animation: none; /* none = 没有，取消动画 */
-  }
-}
 /* ===== 末屏：Chiikawa + 两行大字 ===== */
 .outro {
   position: relative; /* 让它接受 z-index 管 */
@@ -422,4 +416,19 @@ a {
   ); /* 让动画跟随滚动条滚动。view() = 视口，滚动条滚动时，视口也在移动 */
   animation-range: entry 0% entry 100%;
   /* 元素上边缘刚碰视口底边 = 0%，元素下边缘刚离开视口顶边 = 100%。 */
+}
+
+/* ===== 降级：系统开了「减少动效」的人，看到的是一个静止的页面 ===== */
+@media (prefers-reduced-motion: reduce) {
+  /* prefers-reduced-motion = 用户偏好减少动效；reduce = 减少
+     系统开了这个开关的人（前庭敏感、容易晕）：靠滚动驱动的位移全部停掉 */
+  h1 {
+    animation: none;
+  }
+  .content > * {
+    animation: none;
+  }
+  .outro-line {
+    animation: none;
+  }
 }
